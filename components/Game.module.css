@@ -1,0 +1,324 @@
+.game {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Silhouette ──────────────────────────────── */
+.silhouetteWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.placeholder {
+  width: 200px;
+  height: 200px;
+  background: var(--bg3);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Dark silhouette — revealed via clip-path wipe from bottom */
+.silhouette {
+  filter: brightness(0);
+  object-fit: contain;
+  transition: none;
+}
+
+.silhouette.revealed {
+  animation: revealWipe 1.2s ease forwards;
+}
+
+@keyframes revealWipe {
+  0%   { clip-path: inset(100% 0 0 0); filter: brightness(0); }
+  40%  { clip-path: inset(0 0 0 0);    filter: brightness(0); }
+  100% { clip-path: inset(0 0 0 0);    filter: brightness(1); }
+}
+
+/* ─── Blur hint ───────────────────────────────── */
+.blurHintWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.blurHint {
+  object-fit: contain;
+  filter: brightness(0) blur(14px);
+  animation: unblur 3s ease forwards;
+}
+
+@keyframes unblur {
+  0%   { filter: brightness(0) blur(14px); }
+  50%  { filter: brightness(0) blur(7px); }
+  100% { filter: brightness(0) blur(3px); }
+}
+
+.blurHintLabel {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-style: italic;
+  animation: fadeIn 0.5s ease;
+}
+
+.question {
+  font-size: 1.1rem;
+  color: var(--text2);
+  font-style: italic;
+}
+
+.revealName {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Shake animation for wrong guess ────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-8px); }
+  30%       { transform: translateX(8px); }
+  45%       { transform: translateX(-6px); }
+  60%       { transform: translateX(6px); }
+  75%       { transform: translateX(-3px); }
+  90%       { transform: translateX(3px); }
+}
+
+.shakeRow {
+  animation: shake 0.55s ease;
+}
+
+/* ─── Hints ───────────────────────────────────── */
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hint {
+  background: var(--bg2);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  color: var(--accent);
+  animation: fadeIn 0.4s ease;
+  text-transform: capitalize;
+}
+
+/* ─── Guess table ─────────────────────────────── */
+.tableWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 4px;
+}
+
+.thPokemon {
+  width: 130px;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--text2);
+  font-weight: 600;
+}
+
+.thCells {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.thCells span {
+  flex: 1;
+  font-size: 0.65rem;
+  color: var(--text2);
+  font-weight: 600;
+  text-align: center;
+}
+
+.guessHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ─── Input area ──────────────────────────────── */
+.inputWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.guessCount {
+  font-size: 0.85rem;
+  color: var(--text2);
+}
+
+.giveUpBtn {
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.1s;
+  animation: fadeIn 0.4s ease;
+}
+
+.giveUpBtn:hover {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+/* ─── Game over ───────────────────────────────── */
+.gameOver {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 16px;
+  background: var(--bg2);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  animation: fadeIn 0.5s ease;
+}
+
+.winMsg {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green);
+  text-align: center;
+}
+
+.loseMsg {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--red);
+  text-align: center;
+}
+
+.infoCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg3);
+  border-radius: 12px;
+  padding: 12px 20px;
+  width: 100%;
+}
+
+.infoName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: capitalize;
+}
+
+.infoDetail {
+  font-size: 0.85rem;
+  color: var(--text2);
+  text-transform: capitalize;
+  margin-top: 2px;
+}
+
+.legendary {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+/* ─── Countdown ───────────────────────────────── */
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg3);
+  border-radius: 10px;
+  padding: 10px 24px;
+  border: 1px solid var(--border);
+}
+
+.countdownLabel {
+  font-size: 0.75rem;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.countdownTime {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Buttons ─────────────────────────────────── */
+.btnRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.shareBtn, .statsBtn, .newGameBtn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.1s, opacity 0.2s;
+  min-height: 44px;
+}
+
+.shareBtn  { background: var(--accent); color: #111; }
+.statsBtn  { background: var(--bg3);   color: var(--text); border: 1px solid var(--border); }
+.newGameBtn { background: var(--green); color: #fff; }
+
+.shareBtn:hover,
+.statsBtn:hover,
+.newGameBtn:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+.error {
+  color: var(--red);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ─── Mobile ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .thPokemon { width: 100px; }
+  .silhouette, .blurHint { width: 160px; height: 160px; }
+  .shareBtn, .statsBtn, .newGameBtn { padding: 14px 18px; font-size: 0.95rem; }
+  .countdownTime { font-size: 1.2rem; }
+}

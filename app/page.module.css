@@ -1,0 +1,203 @@
+.main {
+  min-height: 100vh;
+  padding-bottom: 40px;
+  position: relative;
+}
+
+/* ─── Mute button ─────────────────────────────── */
+.muteBtn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 50;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.muteBtn:hover { background: var(--bg3); transform: scale(1.1); }
+
+/* ─── Header ──────────────────────────────────── */
+.header {
+  text-align: center;
+  padding: 24px 16px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.titleIcon {
+  font-size: 2rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.1); }
+}
+
+.subtitle {
+  color: var(--text2);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* ─── Difficulty ──────────────────────────────── */
+.diffRow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.diffBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.diffBadge:hover { opacity: 0.85; transform: scale(1.03); }
+
+.easy   { background: rgba(34,197,94,0.15); color: var(--green);  border-color: rgba(34,197,94,0.4); }
+.medium { background: rgba(234,179,8,0.15); color: var(--yellow); border-color: rgba(234,179,8,0.4); }
+.hard   { background: rgba(239,68,68,0.15); color: var(--red);    border-color: rgba(239,68,68,0.4); }
+
+.diffCaret { font-size: 0.65rem; margin-left: 2px; }
+
+/* Picker dropdown */
+.diffPicker {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  max-width: 320px;
+  margin: 0 auto 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.diffPickerTitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text2);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.diffOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border: 2px solid transparent;
+  text-align: left;
+  transition: all 0.15s;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.diffOption:hover { border-color: var(--accent); }
+
+.diffOption strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+.diffOption small  { display: block; font-size: 0.72rem; color: var(--text2); font-weight: 400; }
+
+.diffIcon { font-size: 1.2rem; }
+
+.selectedDiff { border-color: var(--accent); background: rgba(251,191,36,0.1); }
+
+/* ─── Tabs ────────────────────────────────────── */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  background: var(--bg2);
+  color: var(--text2);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  min-height: 40px;
+}
+
+.tab:hover { border-color: var(--accent); color: var(--text); }
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #111;
+}
+
+/* ─── Legend ──────────────────────────────────── */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.legendItem {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.green  { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+.yellow { background: rgba(234, 179, 8, 0.15);  color: var(--yellow); }
+.red    { background: rgba(239, 68, 68, 0.15);  color: var(--red); }
+
+/* ─── Footer ──────────────────────────────────── */
+.footer {
+  text-align: center;
+  color: var(--text2);
+  font-size: 0.75rem;
+  padding: 24px 16px 0;
+}
+
+.footer a { color: var(--accent); }
+
+/* ─── Mobile ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .title { font-size: 1.4rem; }
+  .tab   { padding: 10px 14px; font-size: 0.85rem; }
+}

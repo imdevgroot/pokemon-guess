@@ -1,0 +1,88 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pokemon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.sprite {
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cells {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.cell {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cellValue {
+  text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.arrow {
+  font-size: 0.65rem;
+  opacity: 0.9;
+}
+
+.exact {
+  background: var(--green);
+  color: #fff;
+}
+
+.close {
+  background: var(--yellow);
+  color: #111;
+}
+
+.wrong {
+  background: var(--bg3);
+  color: var(--text2);
+}
+
+@media (max-width: 480px) {
+  .pokemon { width: 100px; }
+  .name { font-size: 0.7rem; }
+  .cell { font-size: 0.62rem; padding: 4px 2px; }
+}
