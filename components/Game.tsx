@@ -17,6 +17,7 @@ import {
   saveDailyState,
   recordResult,
   addHallOfFameEntry,
+  getStats,
 } from '@/lib/storage'
 import { GuessInput } from './GuessInput'
 import { GuessRow } from './GuessRow'
@@ -326,7 +327,13 @@ export function Game({ mode, difficulty, muted }: Props) {
           <p className={styles.question}>Who&apos;s that Pokémon?</p>
         )}
         {revealed && answer && (
-          <p className={styles.revealName}>{formatName(answer.name)}!</p>
+          <div style={{ textAlign: "center", animation: "fadeIn 0.5s ease" }}>
+            <p className={styles.revealName}>{formatName(answer.name)}!</p>
+            <p style={{ fontSize: "0.75rem", color: "var(--text2)", marginTop: 4 }}>
+              #{String(answer.id).padStart(4, "0")} · Gen {answer.generation} · {answer.types.map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(" / ")}
+              {answer.isLegendary ? " ⭐" : ""}
+            </p>
+          </div>
         )}
       </div>
 
@@ -379,7 +386,10 @@ export function Game({ mode, difficulty, muted }: Props) {
       {gameOver && answer && (
         <div className={styles.gameOver}>
           {won ? (
-            <p className={styles.winMsg}>🎉 You got it in {guesses.length}!</p>
+            <>
+              <p className={styles.winMsg}>🎉 You got it in {guesses.length}!</p>
+              {(() => { const s = getStats(); return s.currentStreak > 1 ? <p style={{ fontSize: "0.85rem", color: "var(--accent)", fontWeight: 700 }}>🔥 {s.currentStreak} day streak!</p> : null; })()}
+            </>
           ) : gaveUp ? (
             <p className={styles.loseMsg}>🏳️ You gave up — it was {formatName(answer.name)}!</p>
           ) : (

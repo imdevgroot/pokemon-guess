@@ -62,7 +62,7 @@ export function GuessInput({ pokemonList, onGuess, disabled }: Props) {
           ref={inputRef}
           className={styles.input}
           type="text"
-          placeholder="Type a Pokémon name..."
+          placeholder="Type a Pokémon name... (↑↓ to navigate, Enter to guess)"
           value={query}
           onChange={e => setQuery(e.target.value)}
           onKeyDown={handleKey}
